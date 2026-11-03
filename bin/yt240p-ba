@@ -1,0 +1,7 @@
+yt-dlp \
+-f "bv*[height<=240]+ba" \
+--merge-output-format mkv \
+--embed-metadata \
+--embed-thumbnail \
+--embed-chapters \
+"$1"

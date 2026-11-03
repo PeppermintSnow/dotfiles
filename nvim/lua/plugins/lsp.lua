@@ -44,6 +44,10 @@ return {
       vim.lsp.config("intelephense", {
         root_markers = { "artisan" }
       })
+      -- Installed from cargo: neocmakelsp
+      vim.lsp.config("neocmake", {
+        capabilities = capabilities
+      })
 
       -- Enable servers
       vim.lsp.enable({
@@ -55,7 +59,8 @@ return {
         "jdtls",
         "pylsp",
         "dartls",
-        "intelephense"
+        "intelephense",
+        "neocmake"
       })
     end
   },

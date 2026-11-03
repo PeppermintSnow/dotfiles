@@ -33,6 +33,7 @@ dbus-update-activation-environment --systemd \
 riverctl map normal Super+Shift T spawn "foot"
 riverctl map normal Super T spawn "foot -e tmux attach -t main || tmux new -s main"
 riverctl map normal Super W spawn firefox
+riverctl map normal Super+Shift S spawn "flameshot gui"
 riverctl input pointer-1267-12728-ELAN06FA:00_04F3:31B8_Touchpad tap enabled
 riverctl input pointer-1267-12728-ELAN06FA:00_04F3:31B8_Touchpad natural-scroll enabled
 riverctl input pointer-1267-12728-ELAN06FA:00_04F3:31B8_Touchpad middle-emulation enabled
@@ -114,6 +115,9 @@ do
     # Super+Shift+Control+[1-9] to toggle tag [0-8] of focused view
     riverctl map normal Super+Shift+Control $i toggle-view-tags $tags
 done
+
+# Super+Shift+Space to assign all tags to a window
+riverctl map normal Super+Shift S set-view-tags 4294967295
 
 # Super+0 to focus all tags
 # Super+Shift+0 to tag focused view with all tags
