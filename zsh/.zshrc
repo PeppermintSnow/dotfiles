@@ -18,4 +18,13 @@ fi
 
 eval "$(starship init zsh)"
 
+# dotfiles and cargo
 export PATH="$PATH:$HOME/.dotfiles/bin:$HOME/.local/bin:$HOME/.cargo/bin"
+
+# android
+export ANDROID_HOME=/opt/android-sdk
+export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin
+export PATH=$PATH:$ANDROID_HOME/platform-tools
+
+# flutter
+export PATH="/opt/flutter/bin:$PATH"
