@@ -37,7 +37,18 @@ return {
       -- Installed from pacman: jdtls
       vim.lsp.config("jdtls", {})
       -- Installed from pacman: python-lsp-server
-      vim.lsp.config("pylsp", {})
+      vim.lsp.config('pylsp', {
+        settings = {
+          pylsp = {
+            plugins = {
+              pycodestyle = {
+                ignore = {'W391'},
+                maxLineLength = 100
+              }
+            }
+          }
+        }
+      })
       -- Installed from flutter's tarball
       vim.lsp.config("dartls", {})
       -- Installed from npm: intelephense
@@ -47,6 +58,13 @@ return {
       -- Installed from cargo: neocmakelsp
       vim.lsp.config("neocmake", {
         capabilities = capabilities
+      })
+      -- Installed from AUR: kotlin-language-server
+      vim.lsp.config("kotlin_language_server", {
+        cmd_env = {
+          JAVA_HOME = "/usr/lib/jvm/java-17-openjdk",
+          PATH = "/usr/lib/jvm/java-17-openjdk/bin:" .. vim.env.PATH
+        }
       })
 
       -- Enable servers
@@ -60,7 +78,8 @@ return {
         "pylsp",
         "dartls",
         "intelephense",
-        "neocmake"
+        "neocmake",
+        "kotlin_language_server"
       })
     end
   },
