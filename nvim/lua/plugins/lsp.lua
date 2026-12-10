@@ -36,14 +36,17 @@ return {
       vim.lsp.config("vtsls", {})
       -- Installed from pacman: jdtls
       vim.lsp.config("jdtls", {})
-      -- Installed from pacman: python-lsp-server
-      vim.lsp.config('pylsp', {
+      -- Installed from AUR: basedpyright-bin
+      vim.lsp.config("basedpyright", {
         settings = {
-          pylsp = {
-            plugins = {
-              pycodestyle = {
-                ignore = {'W391'},
-                maxLineLength = 100
+          basedpyright = {
+            analysis = {
+              stubPath = vim.fn.expand("~/.local/share/basedpyright/typings"),
+              useLibraryCodeForTypes = true,
+              autoSearchPaths = true,
+              diagnosticMode = "openFilesOnly",
+              diagnosticSeverityOverrides = {
+                reportUnusedcallResult = "none"
               }
             }
           }
@@ -56,9 +59,7 @@ return {
         root_markers = { "artisan" }
       })
       -- Installed from cargo: neocmakelsp
-      vim.lsp.config("neocmake", {
-        capabilities = capabilities
-      })
+      vim.lsp.config("neocmake", {})
       -- Installed from AUR: kotlin-language-server
       vim.lsp.config("kotlin_language_server", {
         cmd_env = {
@@ -75,7 +76,7 @@ return {
         "bashls",
         "vtsls",
         "jdtls",
-        "pylsp",
+        "basedpyright",
         "dartls",
         "intelephense",
         "neocmake",
